@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 import redis.asyncio as redis
 
 from app.config import settings
@@ -28,7 +30,8 @@ def _link_key(code: str) -> str:
 
 
 async def cache_get_url(code: str) -> str | None:
-    return await get_redis().get(_link_key(code))
+    # decode_responses=True → клиент всегда возвращает str (или None).
+    return cast("str | None", await get_redis().get(_link_key(code)))
 
 
 async def cache_set_url(code: str, url: str) -> None:
