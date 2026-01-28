@@ -12,3 +12,7 @@ htmlcov/
 .coverage
 dist/
 build/
+
+# Локальная документация — не коммитим
+ТЗ.md
+CLAUDE.md
